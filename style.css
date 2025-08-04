@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles & Typography */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom styles for calendar grid cells */
+#calendarGrid > div {
+    min-height: 120px; /* Base height for desktop */
+    border-right: 1px solid #e5e7eb; /* gray-200 */
+    border-bottom: 1px solid #e5e7eb; /* gray-200 */
+    position: relative;
+    padding: 8px; /* p-2 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: background-color 0.2s ease-in-out;
+}
+
+#calendarGrid > div:nth-child(7n) { /* Every 7th child (Saturday column) */
+    border-right: none;
+}
+
+#calendarGrid > div:nth-last-child(-n+7) { /* Last row */
+    border-bottom: none;
+}
+
+/* Mobile adjustments for calendar cells */
+@media (max-width: 767px) { /* md breakpoint and below */
+    #calendarGrid > div {
+        min-height: 90px; /* Smaller height for mobile */
+        padding: 6px; /* p-1.5 */
+    }
+}
+
+/* Hover effect for calendar days */
+#calendarGrid > div:not(.empty-day):hover {
+    background-color: #f3f4f6; /* gray-100 */
+    cursor: pointer;
+}
+
+/* Styles for the date number within a day cell */
+.date-number {
+    font-weight: 500; /* medium */
+    margin-bottom: 4px; /* mb-1 */
+    padding: 4px 8px; /* px-2 py-1 */
+    border-radius: 9999px; /* rounded-full */
+    align-self: flex-end; /* right-align */
+    display: inline-flex; /* for padding/border */
+    justify-content: center;
+    align-items: center;
+    min-width: 28px; /* Ensures consistent circle size */
+}
+
+/* Style for the current day */
+.current-day .date-number {
+    background-color: #3b82f6; /* blue-500 */
+    color: white;
+}
+
+/* Style for disabled/empty days */
+.empty-day {
+    background-color: #f9fafb; /* gray-50 */
+    pointer-events: none;
+}
+
+.empty-day .date-number {
+    color: #d1d5db; /* gray-300 */
+}
+
+/* Event styles */
+.event {
+    width: calc(100% - 10px); /* Adjust width to account for padding */
+    padding: 2px 6px; /* px-1.5 py-0.5 */
+    font-size: 0.75rem; /* text-xs */
+    line-height: 1rem;
+    border-radius: 4px; /* rounded */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.event:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+/* Event colors */
+.event.color-blue {
+    background-color: #bfdbfe; /* blue-200 */
+    color: #1e40af; /* blue-800 */
+}
+.event.color-green {
+    background-color: #d1fae5; /* green-200 */
+    color: #065f46; /* green-800 */
+}
+.event.color-purple {
+    background-color: #e9d5ff; /* purple-200 */
+    color: #6b21a8; /* purple-800 */
+}
+.event.color-red {
+    background-color: #fee2e2; /* red-200 */
+    color: #991b1b; /* red-800 */
+}
+.event.color-yellow {
+    background-color: #fef9c3; /* yellow-200 */
+    color: #854d09; /* yellow-800 */
+}
+
+/* Modal specific styles for fade-in/scale-up */
+#eventModal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#eventModal.active > div { /* Target the modal content div */
+    transform: scale(1);
+}
+
+#eventModal > div {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Springy effect */
+}
+
+/* Responsive adjustments for date numbers and event text */
+@media (max-width: 640px) { /* Small screens */
+    .date-number {
+        font-size: 0.875rem; /* text-sm */
+    }
+    .event {
+        font-size: 0.65rem; /* Even smaller text */
+        padding: 1px 4px;
+        margin-top: 1px;
+    }
+}
+
+/* Scrollbar for events within a day cell if many events overflow */
+.day-events {
+    width: 100%;
+    overflow-y: auto;
+    max-height: calc(100% - 35px); /* Adjust based on date number height + padding */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #cbd5e1 #f1f5f9; /* thumb track */
+}
+
+.day-events::-webkit-scrollbar {
+    width: 6px;
+}
+
+.day-events::-webkit-scrollbar-track {
+    background: #f1f5f9; /* gray-100 */
+    border-radius: 10px;
+}
+
+.day-events::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* gray-300 */
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+}
